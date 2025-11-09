@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="GreenAfrik - Professional Eco-Friendly Cleaning Services in Ontario. Book online in 60 seconds.">
+    <title>GreenAfrik - Eco-Friendly Services in Ontario</title>
+    <!-- Importing Tailwind CSS (Play CDN for quick deployment) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importing Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Importing Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Custom Range Slider Styles */
+        input[type=range] {
+            height: 6px;
+            -webkit-appearance: none;
+            width: 100%;
+            background: #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #16a34a; /* green-600 */
+            cursor: pointer;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:active {
+             transform: scale(1.1);
+        }
+        input[type=range]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: #16a34a;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Custom Toggle Switch Styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #16a34a;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #16a34a;
+        }
+
+        /* Scroll To Top Button */
+        #scrollTopBtn {
+            opacity: 0;
+            visibility: hidden;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 90;
+            border: none;
+            outline: none;
+            background-color: #16a34a;
+            color: white;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+        #scrollTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+            bottom: 30px; /* Slight animation up */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        green: {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac',
+                            400: '#4ade80', 500: '#22c55e', 600: '#16a34a', 700: '#15803d',
+                            800: '#166534', 900: '#14532d',
+                        }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-white text-gray-700 antialiased">
+
+    <!-- Top Bar (Hidden on small mobile) -->
+    <div class="hidden sm:block bg-gray-50 border-b border-gray-100">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-10 text-xs md:text-sm font-medium text-gray-500">
+                <div class="flex gap-6">
+                    <a href="https://maps.google.com/?q=824+Glenbrae+Street,+Ontario" target="_blank" class="flex items-center gap-1.5 hover:text-green-600 transition-colors">
+                        <ion-icon name="location" class="text-green-600"></ion-icon>
+                        <span>824 Glenbrae Street, Ontario</span>
+                    </a>
+                    <a href="tel:2269704447" class="flex items-center gap-1.5 hover:text-green-600 transition-colors">
+                        <ion-icon name="call" class="text-green-600"></ion-icon>
+                        <span>226-970-4447</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center gap-4 opacity-80">
+                    <a href="#" aria-label="Facebook" class="hover:text-green-600 transition-colors"><ion-icon name="logo-facebook" class="text-lg"></ion-icon></a>
+                    <a href="#" aria-label="Twitter" class="hover:text-green-600 transition-colors"><ion-icon name="logo-twitter" class="text-lg"></ion-icon></a>
+                    <a href="#" aria-label="Instagram" class="hover:text-green-600 transition-colors"><ion-icon name="logo-instagram" class="text-lg"></ion-icon></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="bg-white/95 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 md:w-10 md:h-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center transform group-hover:rotate-6 transition-all">
+                        <ion-icon name="leaf" class="text-xl md:text-2xl"></ion-icon>
+                    </div>
+                    <span class="text-xl md:text-2xl font-bold text-gray-800 group-hover:text-green-700 transition-colors">GreenAfrik</span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8 font-medium">
+                    <a href="#home" class="text-gray-600 hover:text-green-600 transition-colors">Home</a>
+                    <a href="#about" class="text-gray-600 hover:text-green-600 transition-colors">About Us</a>
+                    <a href="#services" class="text-gray-600 hover:text-green-600 transition-colors">Services</a>
+                    <a href="#contact" class="text-gray-600 hover:text-green-600 transition-colors">Contact</a>
+                </div>
+                
+                <!-- Desktop CTA -->
+                <div class="hidden lg:block">
+                    <a href="#booking" class="bg-green-600 text-white font-semibold px-6 py-2.5 rounded-full shadow-md hover:bg-green-700 hover:shadow-lg active:scale-95 transition-all">
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Open Menu" class="lg:hidden p-2 text-gray-600 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors">
+                    <ion-icon name="menu" class="text-3xl"></ion-icon>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 z-50 bg-gray-900/20 backdrop-blur-sm hidden transition-opacity" aria-hidden="true">
+            <!-- Menu Content -->
+            <div class="fixed right-0 top-0 h-full w-[80%] max-w-sm bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-out" id="mobile-menu-content">
+                <div class="flex items-center justify-between p-4 border-b">
+                    <span class="text-xl font-bold text-green-700">Menu</span>
+                    <button id="close-menu-btn" aria-label="Close Menu" class="p-2 text-gray-500 hover:text-gray-800 hover:bg-gray-100 rounded-full">
+                        <ion-icon name="close" class="text-2xl"></ion-icon>
+                    </button>
+                </div>
+                <div class="flex-1 overflow-y-auto py-4 px-4 flex flex-col gap-2 text-lg font-medium">
+                    <a href="#home" class="p-3 rounded-xl hover:bg-green-50 hover:text-green-700 transition-colors flex items-center gap-3">
+                        <ion-icon name="home-outline" class="text-green-600"></ion-icon> Home
+                    </a>
+                    <a href="#about" class="p-3 rounded-xl hover:bg-green-50 hover:text-green-700 transition-colors flex items-center gap-3">
+                        <ion-icon name="information-circle-outline" class="text-green-600"></ion-icon> About Us
+                    </a>
+                    <a href="#services" class="p-3 rounded-xl hover:bg-green-50 hover:text-green-700 transition-colors flex items-center gap-3">
+                        <ion-icon name="grid-outline" class="text-green-600"></ion-icon> Services
+                    </a>
+                    <a href="#contact" class="p-3 rounded-xl hover:bg-green-50 hover:text-green-700 transition-colors flex items-center gap-3">
+                        <ion-icon name="call-outline" class="text-green-600"></ion-icon> Contact
+                    </a>
+                </div>
+                <div class="p-4 border-t bg-gray-50">
+                    <a href="#booking" id="mobile-book-btn" class="flex items-center justify-center gap-2 w-full bg-green-600 text-white font-bold py-4 rounded-xl shadow-lg active:scale-95 transition-all">
+                        <ion-icon name="calendar" class="text-xl"></ion-icon>
+                        Book in 60 Seconds
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-[85vh] flex items-center">
+            <!-- Background Image with Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://placehold.co/1920x1080/166534/FFFFFF?text=Eco-Friendly+Cleaning" alt="Clean Home" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-gray-900/90 to-gray-900/40"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 lg:px-8 relative z-10 py-20">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 bg-green-500/20 border border-green-400/30 rounded-full px-4 py-1.5 text-green-300 font-medium text-sm sm:text-base mb-6 backdrop-blur-md">
+                        <ion-icon name="sparkles"></ion-icon>
+                        <span>Ontario's Top Rated Eco-Cleaners</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-6 drop-shadow-sm">
+                        A Spotless Home, <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-300 to-green-500">Naturally Clean.</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-gray-200 mb-8 max-w-xl leading-relaxed">
+                        We provide top-quality, reliable, and sustainable cleaning solutions for your home and business, using only 100% eco-friendly products.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#booking" class="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg hover:shadow-green-500/30 transition-all active:scale-95">
+                            Book Now
+                            <ion-icon name="arrow-forward" class="text-xl"></ion-icon>
+                        </a>
+                        <a href="#services" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white backdrop-blur-md font-semibold text-lg px-8 py-4 rounded-full transition-all border border-white/10">
+                            View Services
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUNCTIONAL BOOKING SECTION -->
+        <section id="booking" class="py-24 bg-white scroll-mt-20 relative overflow-hidden">
+             <!-- Decorative Background Elements -->
+             <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-50">
+                 <div class="absolute -top-24 -right-24 w-96 h-96 bg-green-50 rounded-full blur-3xl"></div>
+                 <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-green-50 rounded-full blur-3xl"></div>
+             </div>
+
+             <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                
+                <!-- View 1: Booking Options (Default View) -->
+                <div id="bookingOptionsView" class="max-w-4xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">How would you like to book?</h2>
+                        <p class="text-lg text-gray-600">Choose the option that best fits your needs.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 md:gap-10">
+                        <!-- Option 1: Hourly Based -->
+                        <button id="selectHourly" class="group text-left relative bg-white rounded-3xl p-6 md:p-10 shadow-xl shadow-gray-200/40 border-2 border-transparent hover:border-green-500 transition-all duration-300 flex flex-col md:block items-center md:items-start overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-green-50 rounded-bl-full -z-10 group-hover:bg-green-100 transition-colors"></div>
+                            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <ion-icon name="time" class="text-4xl"></ion-icon>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">Hourly Cleaning</h3>
+                            <p class="text-gray-600 mb-6 text-center md:text-left">Perfect if you need specific tasks done within a set timeframe. You control the priorities.</p>
+                            <div class="inline-flex items-center font-semibold text-green-600 group-hover:gap-2 transition-all">
+                                Select Hourly <ion-icon name="arrow-forward" class="ml-1"></ion-icon>
+                            </div>
+                        </button>
+                        <!-- Option 2: Room Based -->
+                        <button id="selectRoom" class="group text-left relative bg-gradient-to-br from-green-600 to-green-700 rounded-3xl p-6 md:p-10 shadow-xl shadow-green-600/20 border-2 border-transparent transform hover:-translate-y-1 transition-all duration-300 flex flex-col md:block items-center md:items-start text-white">
+                            <span class="absolute top-4 right-4 bg-white/20 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full">MOST POPULAR</span>
+                            <div class="w-20 h-20 bg-white/10 text-white rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <ion-icon name="home" class="text-4xl"></ion-icon>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Cleaning by Room</h3>
+                            <p class="text-green-50 mb-6 text-center md:text-left">Get a tailored quote based on your home's size. Best for a complete, top-to-bottom clean.</p>
+                            <div class="inline-flex items-center font-semibold text-white group-hover:gap-2 transition-all">
+                                Customize Clean <ion-icon name="arrow-forward" class="ml-1"></ion-icon>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- View 2: Hourly Booking Form (Hidden by default) -->
+                <div id="hourlyFormView" class="hidden max-w-3xl mx-auto">
+                    <button class="backToOptionsBtn mb-8 text-gray-500 hover:text-green-600 transition-colors flex items-center gap-2 font-medium py-2 px-4 rounded-lg hover:bg-gray-50">
+                        <ion-icon name="arrow-back" class="text-lg"></ion-icon> Back to options
+                    </button>
+                    
+                    <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
+                        <div class="bg-gray-50 p-6 md:p-10 border-b">
+                            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Hourly Cleaning</h2>
+                            <p class="text-gray-600">Tell us about your needs and we'll handle the rest.</p>
+                        </div>
+                        
+                        <div class="p-6 md:p-10">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                                <div>
+                                    <label for="hourly_numCleaners" class="block text-sm font-bold text-gray-900 mb-2">Number of Cleaners</label>
+                                    <div class="relative">
+                                        <ion-icon name="people" class="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-gray-400"></ion-icon>
+                                        <select id="hourly_numCleaners" class="w-full pl-12 pr-4 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl appearance-none focus:border-green-500 focus:ring-0 transition-colors font-medium text-gray-800">
+                                            <option value="1" selected>1 Cleaner</option>
+                                            <option value="2">2 Cleaners</option>
+                                            <option value="3">3 Cleaners</option>
+                                        </select>
+                                        <ion-icon name="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></ion-icon>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="hourly_numHours" class="block text-sm font-bold text-gray-900 mb-2">Hours Needed</label>
+                                    <div class="relative">
+                                        <ion-icon name="time" class="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-gray-400"></ion-icon>
+                                        <select id="hourly_numHours" class="w-full pl-12 pr-4 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl appearance-none focus:border-green-500 focus:ring-0 transition-colors font-medium text-gray-800">
+                                            <option value="2">2 Hours</option>
+                                            <option value="3" selected>3 Hours</option>
+                                            <option value="4">4 Hours</option>
+                                            <option value="5">5 Hours</option>
+                                            <option value="6">6 Hours</option>
+                                        </select>
+                                        <ion-icon name="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></ion-icon>
+                                    </div>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label for="hourly_frequency" class="block text-sm font-bold text-gray-900 mb-2">How Often?</label>
+                                    <div class="relative">
+                                        <ion-icon name="repeat" class="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-gray-400"></ion-icon>
+                                        <select id="hourly_frequency" class="w-full pl-12 pr-4 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl appearance-none focus:border-green-500 focus:ring-0 transition-colors font-medium text-gray-800">
+                                            <option value="one-time">Just Once</option>
+                                            <option value="weekly" selected>Weekly (Save 20%)</option>
+                                            <option value="bi-weekly">Bi-weekly (Save 15%)</option>
+                                            <option value="monthly">Monthly (Save 10%)</option>
+                                        </select>
+                                        <ion-icon name="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></ion-icon>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cost Display -->
+                            <div class="bg-green-50 rounded-2xl p-6 md:p-8 text-center mb-10">
+                                <p class="text-green-800 font-medium mb-2 uppercase tracking-wider text-sm">Estimated Total</p>
+                                <div id="hourly_finalCost" class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-green-600">$96.00</div>
+                                <p class="text-green-600/70 text-sm mt-2">+ applicable taxes</p>
+                            </div>
+
+                            <!-- Contact Form -->
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-6">Your Details</h3>
+                                <form id="hourlyBookingForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <input type="text" placeholder="Full Name *" required class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl focus:border-green-500 focus:ring-0 transition-colors">
+                                    <input type="tel" placeholder="Phone Number *" required class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl focus:border-green-500 focus:ring-0 transition-colors">
+                                    <input type="email" placeholder="Email Address *" required class="w-full md:col-span-2 px-4 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl focus:border-green-500 focus:ring-0 transition-colors">
+                                    <div class="md:col-span-2 mt-6">
+                                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold text-lg py-4 rounded-xl shadow-lg shadow-green-600/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                                            <ion-icon name="calendar"></ion-icon>
+                                            Confirm Booking
+                                        </button>
+                                        <p class="text-center text-xs text-gray-500 mt-4 flex items-center justify-center gap-1">
+                                            <ion-icon name="lock-closed" class="text-sm"></ion-icon>
+                                            Your information is secure and encrypted.
+                                        </p>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View 3: Room-Based Booking Form (NEW) -->
+                <div id="roomFormView" class="hidden max-w-4xl mx-auto">
+                    <button class="backToOptionsBtn mb-8 text-gray-500 hover:text-green-600 transition-colors flex items-center gap-2 font-medium py-2 px-4 rounded-lg hover:bg-gray-50">
+                        <ion-icon name="arrow-back" class="text-lg"></ion-icon> Back to options
+                    </button>
+
+                    <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden">
+                        <div class="bg-gray-50 p-6 md:p-10 border-b">
+                            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Customize Your Clean</h2>
+                            <p class="text-gray-600">Select your home details for tailored pricing.</p>
+                        </div>
+
+                        <div class="p-6 md:p-10">
+                            <!-- Sliders -->
+                            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                                <div class="bg-white p-6 rounded-2xl border-2 border-gray-100 shadow-sm">
+                                    <div class="flex justify-between items-center mb-6">
+                                        <label class="font-bold text-gray-900 flex items-center gap-2">
+                                            <ion-icon name="bed" class="text-green-500 text-lg"></ion-icon> Bedrooms
+                                        </label>
+                                        <span id="numBedroomsVal" class="bg-green-100 text-green-700 font-bold px-4 py-1 rounded-full text-sm">1</span>
+                                    </div>
+                                    <input type="range" id="numBedrooms" min="0" max="6" value="1" class="w-full mb-2">
+                                    <div class="flex justify-between text-xs font-medium text-gray-400"><span>Studio</span><span>6+</span></div>
+                                </div>
+                                <div class="bg-white p-6 rounded-2xl border-2 border-gray-100 shadow-sm">
+                                    <div class="flex justify-between items-center mb-6">
+                                        <label class="font-bold text-gray-900 flex items-center gap-2">
+                                            <ion-icon name="water" class="text-blue-400 text-lg"></ion-icon> Bathrooms
+                                        </label>
+                                        <span id="numBathroomsVal" class="bg-green-100 text-green-700 font-bold px-4 py-1 rounded-full text-sm">1</span>
+                                    </div>
+                                    <input type="range" id="numBathrooms" min="1" max="6" value="1" class="w-full mb-2">
+                                    <div class="flex justify-between text-xs font-medium text-gray-400"><span>1</span><span>6+</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Dropdowns -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-900 mb-2">Service Type</label>
+                                    <div class="relative">
+                                        <select id="serviceType" class="w-full pl-4 pr-10 py-3 bg-gray-50 border-2 border-gray-100 rounded-xl appearance-none focus:border-green-500 focus:ring-0 font-medium">
+                                            <option value="standard" selected>Standard Clean</option>
+                                            <option value="deep">Deep Clean ✨</option>
+                                            <option value="move">Move-In/Out 📦</option>
+                                            <option value="airbnb">Airbnb Turnover 🔑</option>
+                                        </select>
+                                        <ion-icon name="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></ion-icon>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-900 mb-2">Frequency</label>
+                                    <div class="relative">
+                                        <select id="room_frequency" class="w-full pl-4 pr-10 py-3 bg-gray-50 border-2 border-gray-100 rounded-xl appearance-none focus:border-green-500 focus:ring-0 font-medium">
+                                            <option value="one-time">One Time</option>
+                                            <option value="weekly" selected>Weekly (-20%)</option>
+                                            <option value="bi-weekly">Bi-weekly (-15%)</option>
+                                            <option value="monthly">Monthly (-10%)</option>
+                                        </select>
+                                        <ion-icon name="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></ion-icon>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-900 mb-2">Laundry ($15/load)</label>
+                                    <div class="relative">
+                                        <select id="room_laundry" class="w-full pl-4 pr-10 py-3 bg-gray-50 border-2 border-gray-100 rounded-xl appearance-none focus:border-green-500 focus:ring-0 font-medium">
+                                            <option value="0">None</option>
+                                            <option value="1">1 load</option>
+                                            <option value="2">2 loads</option>
+                                            <option value="3">3 loads</option>
+                                        </select>
+                                        <ion-icon name="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></ion-icon>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Extras -->
+                            <div class="mb-10">
+                                <label class="block text-sm font-bold text-gray-900 mb-4">Popular Add-ons</label>
+                                <div class="flex flex-wrap gap-3">
+                                    <button type="button" class="extra-btn group flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-gray-200 bg-white font-medium text-gray-600 hover:border-green-500 hover:text-green-600 transition-all active:scale-95" data-price="35">
+                                        <ion-icon name="flame" class="text-orange-400 group-hover:text-inherit"></ion-icon> Inside Oven (+$35)
+                                    </button>
+                                    <button type="button" class="extra-btn group flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-gray-200 bg-white font-medium text-gray-600 hover:border-green-500 hover:text-green-600 transition-all active:scale-95" data-price="35">
+                                        <ion-icon name="snow" class="text-blue-400 group-hover:text-inherit"></ion-icon> Inside Fridge (+$35)
+                                    </button>
+                                    <button type="button" class="extra-btn group flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-gray-200 bg-white font-medium text-gray-600 hover:border-green-500 hover:text-green-600 transition-all active:scale-95" data-price="40">
+                                        <ion-icon name="file-tray-full" class="text-amber-700 group-hover:text-inherit"></ion-icon> Inside Cabinets (+$40)
+                                    </button>
+                                    <button type="button" class="extra-btn group flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-gray-200 bg-white font-medium text-gray-600 hover:border-green-500 hover:text-green-600 transition-all active:scale-95" data-price="40">
+                                        <ion-icon name="apps" class="text-sky-400 group-hover:text-inherit"></ion-icon> Interior Windows (+$40)
+                                    </button>
+                                    <button type="button" class="extra-btn group flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-gray-200 bg-white font-medium text-gray-600 hover:border-green-500 hover:text-green-600 transition-all active:scale-95" data-price="150">
+                                        <ion-icon name="color-wand" class="text-purple-400 group-hover:text-inherit"></ion-icon> Carpet Steam (+$150)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Toggles -->
+                            <div class="grid md:grid-cols-2 gap-4 mb-12">
+                                <label class="flex items-center justify-between p-4 bg-gray-50 border-2 border-gray-100 rounded-2xl cursor-pointer hover:border-green-200 transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center">
+                                            <ion-icon name="paw" class="text-xl"></ion-icon>
+                                        </div>
+                                        <span class="font-semibold text-gray-900">I have pets (+$30)</span>
+                                    </div>
+                                    <div class="relative inline-block w-12 h-6">
+                                        <input type="checkbox" id="hasPets" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-gray-300 appearance-none cursor-pointer transition-all duration-300"/>
+                                        <div class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer transition-all duration-300"></div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center justify-between p-4 bg-green-50 border-2 border-green-100 rounded-2xl cursor-pointer">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center">
+                                            <ion-icon name="leaf" class="text-xl"></ion-icon>
+                                        </div>
+                                        <span class="font-semibold text-gray-900">Eco-friendly products</span>
+                                    </div>
+                                    <div class="flex items-center text-green-600 font-bold text-sm">
+                                        INCLUDED <ion-icon name="checkmark-circle" class="ml-1 text-lg"></ion-icon>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Room Cost Display -->
+                            <div class="bg-gray-900 rounded-3xl p-8 md:p-10 text-center mb-12 relative overflow-hidden">
+                                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-green-400 via-transparent to-transparent"></div>
+                                <p class="text-gray-400 font-medium mb-2 uppercase tracking-wider text-sm relative z-10">Estimated Total</p>
+                                <div id="room_finalCost" class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white relative z-10 mb-4">$152.00</div>
+                                <div id="discountTag" class="inline-flex items-center gap-1.5 bg-green-500/20 text-green-300 px-4 py-1.5 rounded-full text-sm font-medium hidden relative z-10">
+                                    <ion-icon name="pricetag"></ion-icon>
+                                    <span id="discountAppliedText"></span>
+                                </div>
+                            </div>
+
+                            <!-- Room Contact Form -->
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-6">Final Step</h3>
+                                <form id="roomBookingForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <input type="text" placeholder="Full Name *" required class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl focus:border-green-500 focus:ring-0 transition-colors">
+                                    <input type="tel" placeholder="Phone Number *" required class="w-full px-4 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl focus:border-green-500 focus:ring-0 transition-colors">
+                                    <input type="email" placeholder="Email Address *" required class="w-full md:col-span-2 px-4 py-4 bg-gray-50 border-2 border-gray-100 rounded-xl focus:border-green-500 focus:ring-0 transition-colors">
+                                    <div class="md:col-span-2 mt-6">
+                                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold text-lg py-4 rounded-xl shadow-lg shadow-green-600/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                                            <ion-icon name="sparkles"></ion-icon>
+                                            Book My Clean
+                                        </button>
+                                        <p class="text-center text-xs text-gray-500 mt-4">
+                                            By booking you agree to our <a href="#" class="underline hover:text-green-600">terms of service</a>.
+                                        </p>
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Message (Hidden) -->
+                <div id="successMessage" class="hidden max-w-lg mx-auto text-center pt-10">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
+                        <ion-icon name="checkmark" class="text-5xl text-green-600"></ion-icon>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Booking Submitted!</h2>
+                    <p class="text-lg text-gray-600 mb-8">Thank you for choosing GreenAfrik. We've received your request and will contact you shortly to confirm details.</p>
+                    <button onclick="location.reload()" class="bg-gray-900 text-white font-semibold px-8 py-3 rounded-full hover:bg-gray-800 transition-colors">
+                        Return Home
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Trust Section -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="max-w-5xl mx-auto bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="flex items-start gap-6">
+                        <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <ion-icon name="shield-checkmark" class="text-4xl text-green-600"></ion-icon>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Bonded & Insured</h3>
+                            <p class="text-gray-600 max-w-md leading-relaxed">Rest easy knowing your home is in safe hands. Our professionals are fully vetted, bonded, and insured for your complete peace of mind.</p>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="tel:2269704447" class="inline-flex items-center gap-2 font-bold text-green-700 bg-green-50 px-6 py-3 rounded-xl hover:bg-green-100 transition-colors">
+                            <ion-icon name="call"></ion-icon>
+                            Have Questions? Call Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-4 lg:px-8 text-center">
+            <div class="flex items-center justify-center gap-2 mb-6">
+                 <div class="w-8 h-8 bg-green-900/50 text-green-500 rounded-lg flex items-center justify-center">
+                    <ion-icon name="leaf"></ion-icon>
+                </div>
+                <span class="text-2xl font-bold text-white">GreenAfrik</span>
+            </div>
+            <ul class="flex flex-wrap justify-center gap-6 mb-8 font-medium">
+                <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+            </ul>
+            <div class="flex justify-center gap-4 mb-8">
+                <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-green-600 text-white rounded-full flex items-center justify-center transition-all"><ion-icon name="logo-facebook"></ion-icon></a>
+                <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-green-600 text-white rounded-full flex items-center justify-center transition-all"><ion-icon name="logo-twitter"></ion-icon></a>
+                <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-green-600 text-white rounded-full flex items-center justify-center transition-all"><ion-icon name="logo-instagram"></ion-icon></a>
+            </div>
+            <p>&copy; <span id="currentYear"></span> GreenAfrik. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" aria-label="Scroll to top">
+        <ion-icon name="arrow-up" class="text-xl"></ion-icon>
+    </button>
+
+    <script>
+        // --- GLOBAL & UI SCRIPTS ---
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Mobile Menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuContent = document.getElementById('mobile-menu-content');
+        const openMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+
+        function openMenu() {
+            mobileMenu.classList.remove('hidden');
+            // Small delay to allow display:block to take effect before animating opacity/transform
+            setTimeout(() => {
+                mobileMenu.classList.remove('opacity-0');
+                mobileMenuContent.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('opacity-0');
+            mobileMenuContent.classList.add('translate-x-full');
+            // Wait for transition to finish before hiding
+            setTimeout(() => mobileMenu.classList.add('hidden'), 300);
+        }
+
+        openMenuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        mobileMenu.addEventListener('click', (e) => { if(e.target === mobileMenu) closeMenu(); });
+        document.querySelectorAll('#mobile-menu a').forEach(link => link.addEventListener('click', closeMenu));
+
+
+        // Scroll to Top
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) scrollTopBtn.classList.add('show');
+            else scrollTopBtn.classList.remove('show');
+        });
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+        // --- BOOKING LOGIC ---
+        const views = {
+            options: document.getElementById('bookingOptionsView'),
+            hourly: document.getElementById('hourlyFormView'),
+            room: document.getElementById('roomFormView'),
+            success: document.getElementById('successMessage')
+        };
+
+        function showView(viewName) {
+            Object.values(views).forEach(v => v.classList.add('hidden'));
+            views[viewName].classList.remove('hidden');
+             // Scroll slightly above booking section for better UX on mobile
+            const bookingSec = document.getElementById('booking');
+            const offset = bookingSec.getBoundingClientRect().top + window.pageYOffset - 100;
+            window.scrollTo({top: offset, behavior: 'smooth'});
+        }
+
+        document.getElementById('selectHourly').addEventListener('click', () => showView('hourly'));
+        document.getElementById('selectRoom').addEventListener('click', () => showView('room'));
+        document.querySelectorAll('.backToOptionsBtn').forEach(btn => btn.addEventListener('click', () => showView('options')));
+
+        // --- HOURLY CALCULATOR ---
+        const hourly_rates = { 'one-time': 40, 'weekly': 32, 'bi-weekly': 34, 'monthly': 36 };
+        function calculateHourly() {
+            const cleaners = parseInt(document.getElementById('hourly_numCleaners').value);
+            const hours = parseInt(document.getElementById('hourly_numHours').value);
+            const freq = document.getElementById('hourly_frequency').value;
+            const total = cleaners * hours * (hourly_rates[freq] || 40);
+            document.getElementById('hourly_finalCost').textContent = `$${total.toFixed(2)}`;
+        }
+        ['hourly_numCleaners', 'hourly_numHours', 'hourly_frequency'].forEach(id => document.getElementById(id).addEventListener('change', calculateHourly));
+        calculateHourly();
+
+        // --- ROOM CALCULATOR ---
+        const base_rates_by_bed = [156, 156, 176, 229, 269, 310, 389]; 
+        const bathroom_adder = 20;
+        const service_multipliers = { 'standard': 1.0, 'deep': 1.5, 'move': 1.75, 'airbnb': 1.1 };
+        const freq_multipliers = { 'one-time': 1.0, 'monthly': 0.9, 'bi-weekly': 0.85, 'weekly': 0.80 };
+        const pet_fee = 30;
+        const laundry_fee = 15;
+        let selectedExtrasTotal = 0;
+
+        function calculateRoom() {
+            const beds = parseInt(document.getElementById('numBedrooms').value);
+            const baths = parseInt(document.getElementById('numBathrooms').value);
+            const serviceType = document.getElementById('serviceType').value;
+            const freqType = document.getElementById('room_frequency').value;
+            const laundryLoads = parseInt(document.getElementById('room_laundry').value);
+            const hasPets = document.getElementById('hasPets').checked;
+
+            document.getElementById('numBedroomsVal').textContent = beds === 0 ? 'Studio' : beds;
+            document.getElementById('numBathroomsVal').textContent = baths;
+
+            let baseRate = base_rates_by_bed[Math.min(beds, 6)];
+            if (baths > 1) baseRate += (baths - 1) * bathroom_adder;
+
+            let subtotal = baseRate * (service_multipliers[serviceType] || 1.0);
+            subtotal += selectedExtrasTotal + (laundryLoads * laundry_fee) + (hasPets ? pet_fee : 0);
+
+            const freqMult = freq_multipliers[freqType] || 1.0;
+            const finalTotal = subtotal * freqMult;
+
+            document.getElementById('room_finalCost').textContent = `$${finalTotal.toFixed(2)}`;
+            
+            const discountTag = document.getElementById('discountTag');
+            const discountTxt = document.getElementById('discountAppliedText');
+            if (freqMult < 1.0) {
+                discountTag.classList.remove('hidden');
+                 discountTag.classList.add('inline-flex');
+                const savings = subtotal - finalTotal;
+                discountTxt.textContent = `Saved $${savings.toFixed(2)} (${Math.round((1 - freqMult) * 100)}% Off)`;
+            } else {
+                discountTag.classList.add('hidden');
+                discountTag.classList.remove('inline-flex');
+            }
+        }
+
+        ['numBedrooms', 'numBathrooms'].forEach(id => document.getElementById(id).addEventListener('input', calculateRoom));
+        ['serviceType', 'room_frequency', 'room_laundry', 'hasPets'].forEach(id => document.getElementById(id).addEventListener('change', calculateRoom));
+
+        document.querySelectorAll('.extra-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Toggle active state classes
+                ['border-green-500', 'bg-green-50', 'text-green-700'].forEach(cls => btn.classList.toggle(cls));
+                // Toggle inactive state classes
+                ['border-gray-200', 'bg-white', 'text-gray-600'].forEach(cls => btn.classList.toggle(cls));
+                
+                // Update icon color if present
+                const icon = btn.querySelector('ion-icon');
+                if(icon) icon.classList.toggle('text-inherit');
+
+                const price = parseInt(btn.dataset.price);
+                if (btn.classList.contains('bg-green-50')) selectedExtrasTotal += price;
+                else selectedExtrasTotal -= price;
+                calculateRoom();
+            });
+        });
+
+        calculateRoom();
+
+        // --- FORM SUBMISSION ---
+        ['hourlyBookingForm', 'roomBookingForm'].forEach(formId => {
+            document.getElementById(formId).addEventListener('submit', (e) => {
+                e.preventDefault();
+                showView('success');
+                e.target.reset();
+                // Soft reset of calculator state for demo purposes
+                 selectedExtrasTotal = 0;
+                 document.querySelectorAll('.extra-btn').forEach(btn => {
+                      btn.classList.remove('border-green-500', 'bg-green-50', 'text-green-700');
+                      btn.classList.add('border-gray-200', 'bg-white', 'text-gray-600');
+                       const icon = btn.querySelector('ion-icon');
+                       if(icon) icon.classList.remove('text-inherit');
+                 });
+                 document.getElementById('numBedrooms').value = 1;
+                 calculateHourly();
+                 calculateRoom();
+            });
+        });
+    </script>
+</body>
+</html>
